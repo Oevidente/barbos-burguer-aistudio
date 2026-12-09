@@ -66,7 +66,7 @@ export const BrandItemGraphic: React.FC<BrandItemGraphicProps> = ({
         <img
           src={image}
           alt={itemName}
-          className="w-full h-full object-cover object-[50%_58%] block transition-transform duration-300 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover object-center block transition-transform duration-300 group-hover:scale-[1.03]"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
         />

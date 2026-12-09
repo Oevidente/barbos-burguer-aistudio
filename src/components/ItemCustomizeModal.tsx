@@ -47,13 +47,13 @@ export const ItemCustomizeModal: React.FC<ItemCustomizeModalProps> = ({
     >
       <div className="bg-[#FAF5EB] dark:bg-zinc-900 text-zinc-950 dark:text-white rounded-[20px] max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden border border-[#D4C7B2] dark:border-zinc-800 shadow-2xl my-auto">
         <div className="flex-1 overflow-y-auto">
-          {/* Burger Photo Banner (omitted for beverages or if missing) */}
+          {/* Item Photo Banner */}
           {hasPhoto && (
-            <div className="relative w-full aspect-[16/10] bg-zinc-950 border-b border-[#E5DAC7] dark:border-zinc-800 overflow-hidden">
+            <div className="relative w-full aspect-[3/2] bg-zinc-950 border-b border-[#E5DAC7] dark:border-zinc-800 overflow-hidden">
               <img
                 src={item.image}
                 alt={item.name}
-                className="w-full h-full object-cover object-[50%_60%] block"
+                className="w-full h-full object-cover object-center block"
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
               />

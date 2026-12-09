@@ -196,6 +196,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Unidade 350ml. Consultar o estabelecimento sobre os sabores disponíveis.',
     price: 4.00,
     specLabel: 'LATA 350ML',
+    image: '/assets/aistudio/refrigerante-lata-350ml_90f36078.jpg',
     note: 'Consultar o estabelecimento sobre os sabores disponíveis.',
   },
   {
@@ -205,6 +206,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Unidade 1L. Consultar o estabelecimento sobre os sabores disponíveis.',
     price: 7.00,
     specLabel: 'UNIDADE 1L',
+    image: '/assets/aistudio/refrigerante-1l_fc416145.jpg',
     note: 'Consultar o estabelecimento sobre os sabores disponíveis.',
   },
 ];
