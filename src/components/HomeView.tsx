@@ -68,7 +68,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Full-bleed 3-Burger Hero Photo */}
           <div className="lg:col-span-7 order-1 lg:order-2 relative bg-zinc-950 aspect-video lg:aspect-auto lg:min-h-[370px] xl:min-h-[420px] border-b-2 lg:border-b-0 lg:border-l-2 border-dotted border-[#C8102E]/55 dark:border-amber-400/50 overflow-hidden">
             <img
-              src="/assets/aistudio/234249_10_5igq_eeee239b.jpg"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/234249_10_5igq_eeee239b.jpg`}
               alt="Três hambúrgueres artesanais da Barbos Burguer sobre mesa de madeira"
               className="w-full h-full object-cover object-center block"
               referrerPolicy="no-referrer"

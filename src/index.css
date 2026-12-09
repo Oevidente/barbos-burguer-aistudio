@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: 'Sugo Pro Display';
-  src: url('/fonts/SugoProDisplay-Bold.ttf') format('truetype'),
+  src: url('../fonts/SugoProDisplay-Bold.ttf') format('truetype'),
        local('Sugo Pro Display Bold'),
        local('Sugo Pro Display'),
        local('SugoProDisplay-Bold');
@@ -15,7 +15,7 @@
 
 @font-face {
   font-family: 'Sugo Pro Display';
-  src: url('/fonts/SugoProDisplay-Regular.ttf') format('truetype'),
+  src: url('../fonts/SugoProDisplay-Regular.ttf') format('truetype'),
        local('Sugo Pro Display Regular'),
        local('Sugo Pro Display'),
        local('SugoProDisplay-Regular');
@@ -27,7 +27,7 @@
 
 @font-face {
   font-family: 'Sugo Pro Display Bold';
-  src: url('/fonts/SugoProDisplay-Bold.ttf') format('truetype'),
+  src: url('../fonts/SugoProDisplay-Bold.ttf') format('truetype'),
        local('Sugo Pro Display Bold'),
        local('Sugo Pro Display'),
        local('SugoProDisplay-Bold');

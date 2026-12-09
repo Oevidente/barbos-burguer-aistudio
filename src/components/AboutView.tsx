@@ -105,7 +105,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onGoToMenu }) => {
         >
           <div className="lg:col-span-6 rounded-[16px] overflow-hidden border border-[#E5DAC7] dark:border-zinc-800 bg-zinc-900">
             <img
-              src="/assets/aistudio/590341eb-d9ce-4e78-ae3f-1ca3a3428743-1_all_10999_2_1s6g_644ed1b9.jpg"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/590341eb-d9ce-4e78-ae3f-1ca3a3428743-1_all_10999_2_1s6g_644ed1b9.jpg`}
               alt="Logotipo tipográfico da Barbos Burguer estampado na lateral de carro esportivo vermelho"
               className="w-full h-64 sm:h-80 lg:h-full object-cover"
               referrerPolicy="no-referrer"
