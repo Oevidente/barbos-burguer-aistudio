@@ -22,40 +22,55 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12 space-y-12">
       {/* Hero Section: Brand cream/red in light mode, black/dotted-amber in dark mode */}
       <section className="rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-950 border border-[#C8102E]/45 dark:border-amber-500/40 p-2 sm:p-3 shadow-lg dark:shadow-2xl">
-        <div className="rounded-[12px] border-2 border-dotted border-[#C8102E]/80 dark:border-amber-400/75 px-5 py-10 sm:px-10 sm:py-14 md:py-16 flex flex-col items-center text-center space-y-6 bg-[#FFFDF9] dark:bg-zinc-950">
-          <p className="text-xs sm:text-sm font-bold text-[#B91C1C] dark:text-amber-400 uppercase tracking-[0.18em]">
-            Hamburgueria Artesanal · Recife, PE
-          </p>
+        <div className="rounded-[12px] border-2 border-dotted border-[#C8102E]/80 dark:border-amber-400/75 px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 bg-[#FFFDF9] dark:bg-zinc-950">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-4 sm:space-y-5">
+              <p className="text-xs sm:text-sm font-bold text-[#B91C1C] dark:text-amber-400 uppercase tracking-[0.18em]">
+                Hamburgueria Artesanal · Recife, PE
+              </p>
 
-          <BarbosLogo size="lg" tone="on-surface" />
+              <BarbosLogo size="lg" tone="on-surface" />
 
-          <h1 className="font-brand text-3xl sm:text-5xl md:text-6xl uppercase tracking-wide text-zinc-950 dark:text-white max-w-3xl leading-[1.05] text-balance">
-            Do Smash <span className="font-numeric font-extrabold">90g</span> aos Nobres de <span className="font-numeric font-extrabold">180g</span>, feito na chapa para você.
-          </h1>
+              <h1 className="font-brand text-3xl sm:text-4xl xl:text-5xl uppercase tracking-wide text-zinc-950 dark:text-white max-w-2xl leading-[1.06] text-balance">
+                Do Smash <span className="font-numeric font-extrabold">90g</span> aos Nobres de <span className="font-numeric font-extrabold">180g</span>, feito na chapa para você.
+              </h1>
 
-          <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Receitas da família Barbosa preparadas no pão bola com carnes de 90g e 180g, molho barbecue e maionese caseira.
-          </p>
+              <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                Receitas da família Barbosa preparadas no pão bola com carnes de 90g e 180g, molho barbecue e maionese caseira.
+              </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onGoToMenu()}
-              className="min-h-[48px] px-7 py-3 rounded-[10px] bg-[#C8102E] hover:bg-[#A60D26] text-white dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-zinc-950 font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center gap-2.5 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF9] dark:focus-visible:ring-offset-zinc-950"
-            >
-              <span>Ver cardápio e pedir</span>
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
+              <div className="pt-1 flex flex-col sm:flex-row items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => onGoToMenu()}
+                  className="min-h-[48px] px-7 py-3 rounded-[10px] bg-[#C8102E] hover:bg-[#A60D26] text-white dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-zinc-950 font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center gap-2.5 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF9] dark:focus-visible:ring-offset-zinc-950"
+                >
+                  <span>Ver cardápio e pedir</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-            <span>{config.addressFull}</span>
-            <span aria-hidden="true">·</span>
-            <span>Seg a Sex: {config.hours.weekdays}</span>
-            <span aria-hidden="true">·</span>
-            <span>Sáb: {config.hours.saturdays}</span>
-            <span aria-hidden="true">·</span>
-            <span>Dom: {config.hours.sundays}</span>
+              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+                <span>{config.addressFull}</span>
+                <span aria-hidden="true">·</span>
+                <span>Seg a Sex: {config.hours.weekdays}</span>
+                <span aria-hidden="true">·</span>
+                <span>Sáb: {config.hours.saturdays}</span>
+                <span aria-hidden="true">·</span>
+                <span>Dom: {config.hours.sundays}</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 order-1 lg:order-2 w-full">
+              <div className="w-full aspect-video rounded-[12px] overflow-hidden border-2 border-[#C8102E]/30 dark:border-amber-400/40 bg-zinc-950 shadow-lg dark:shadow-2xl">
+                <img
+                  src="/assets/aistudio/234249_10_5igq_eeee239b.jpg"
+                  alt="Três hambúrgueres artesanais da Barbos Burguer sobre mesa de madeira"
+                  className="w-full h-full object-cover object-center block"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
