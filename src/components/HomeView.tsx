@@ -19,58 +19,60 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const highlightedItems = MENU_ITEMS.filter((item) => item.isHighlight);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12 space-y-12">
-      {/* Hero Section: Brand cream/red in light mode, black/dotted-amber in dark mode */}
-      <section className="rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-950 border border-[#C8102E]/45 dark:border-amber-500/40 p-2 sm:p-3 shadow-lg dark:shadow-2xl">
-        <div className="rounded-[12px] border-2 border-dotted border-[#C8102E]/80 dark:border-amber-400/75 px-4 py-6 sm:px-8 sm:py-10 lg:px-10 lg:py-12 bg-[#FFFDF9] dark:bg-zinc-950">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-4 sm:space-y-5">
-              <p className="text-xs sm:text-sm font-bold text-[#B91C1C] dark:text-amber-400 uppercase tracking-[0.18em]">
-                Hamburgueria Artesanal · Recife, PE
-              </p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-8 space-y-10 md:space-y-12">
+      {/* Hero Banner: Edge-to-edge showcase pairing the 3-burger photo and dominant headline */}
+      <section className="rounded-[16px] overflow-hidden bg-[#FFFDF9] dark:bg-zinc-950 border-2 border-[#C8102E]/65 dark:border-amber-500/45 shadow-xl dark:shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Headline, Brand Mark & Primary CTA */}
+          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between p-5 sm:p-7 lg:p-6 xl:p-9 bg-[#FFFDF9] dark:bg-zinc-950">
+            <div className="space-y-3.5 sm:space-y-4">
+              <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 pb-3 border-b-2 border-dotted border-[#C8102E]/45 dark:border-amber-400/45">
+                <BarbosLogo size="sm" tone="on-surface" />
+                <span className="text-zinc-400 dark:text-zinc-600" aria-hidden="true">·</span>
+                <span className="text-xs font-bold text-[#B91C1C] dark:text-amber-400 uppercase tracking-[0.15em]">
+                  Recife, PE
+                </span>
+              </div>
 
-              <BarbosLogo size="lg" tone="on-surface" />
-
-              <h1 className="font-brand text-3xl sm:text-4xl xl:text-5xl uppercase tracking-wide text-zinc-950 dark:text-white max-w-2xl leading-[1.06] text-balance">
-                Do Smash <span className="font-numeric font-extrabold">90g</span> aos Nobres de <span className="font-numeric font-extrabold">180g</span>, feito na chapa para você.
+              <h1 className="font-brand text-[34px] sm:text-5xl lg:text-[40px] xl:text-[50px] uppercase tracking-wide text-zinc-950 dark:text-white leading-[0.98] text-balance">
+                Do Smash <span className="font-numeric font-extrabold text-[#C8102E] dark:text-amber-400">90g</span> aos Nobres de <span className="font-numeric font-extrabold text-[#C8102E] dark:text-amber-400">180g</span>, feito na chapa para você.
               </h1>
 
-              <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-[15px] leading-relaxed">
                 Receitas da família Barbosa preparadas no pão bola com carnes de 90g e 180g, molho barbecue e maionese caseira.
               </p>
 
-              <div className="pt-1 flex flex-col sm:flex-row items-center gap-4">
+              <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => onGoToMenu()}
-                  className="min-h-[48px] px-7 py-3 rounded-[10px] bg-[#C8102E] hover:bg-[#A60D26] text-white dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-zinc-950 font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center gap-2.5 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF9] dark:focus-visible:ring-offset-zinc-950"
+                  className="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-[10px] bg-[#C8102E] hover:bg-[#A60D26] text-white dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-zinc-950 font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E] dark:focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF9] dark:focus-visible:ring-offset-zinc-950"
                 >
                   <span>Ver cardápio e pedir</span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
-
-              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                <span>{config.addressFull}</span>
-                <span aria-hidden="true">·</span>
-                <span>Seg a Sex: {config.hours.weekdays}</span>
-                <span aria-hidden="true">·</span>
-                <span>Sáb: {config.hours.saturdays}</span>
-                <span aria-hidden="true">·</span>
-                <span>Dom: {config.hours.sundays}</span>
-              </div>
             </div>
 
-            <div className="lg:col-span-6 order-1 lg:order-2 w-full">
-              <div className="w-full aspect-video rounded-[12px] overflow-hidden border-2 border-[#C8102E]/30 dark:border-amber-400/40 bg-zinc-950 shadow-lg dark:shadow-2xl">
-                <img
-                  src="/assets/aistudio/234249_10_5igq_eeee239b.jpg"
-                  alt="Três hambúrgueres artesanais da Barbos Burguer sobre mesa de madeira"
-                  className="w-full h-full object-cover object-center block"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            <div className="mt-5 pt-3.5 border-t border-[#E5DAC7] dark:border-zinc-800 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+              <span>{config.addressFull}</span>
+              <span aria-hidden="true">·</span>
+              <span>Seg a Sex: {config.hours.weekdays}</span>
+              <span aria-hidden="true">·</span>
+              <span>Sáb: {config.hours.saturdays}</span>
+              <span aria-hidden="true">·</span>
+              <span>Dom: {config.hours.sundays}</span>
             </div>
+          </div>
+
+          {/* Full-bleed 3-Burger Hero Photo */}
+          <div className="lg:col-span-7 order-1 lg:order-2 relative bg-zinc-950 aspect-video lg:aspect-auto lg:min-h-[370px] xl:min-h-[420px] border-b-2 lg:border-b-0 lg:border-l-2 border-dotted border-[#C8102E]/55 dark:border-amber-400/50 overflow-hidden">
+            <img
+              src="/assets/aistudio/234249_10_5igq_eeee239b.jpg"
+              alt="Três hambúrgueres artesanais da Barbos Burguer sobre mesa de madeira"
+              className="w-full h-full object-cover object-center block"
+              referrerPolicy="no-referrer"
+            />
           </div>
         </div>
       </section>
