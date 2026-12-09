@@ -162,20 +162,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
             return (
               <article
                 key={item.id}
-                className={`rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-4 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
+                className={`group rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-4 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 ${
                   isNobre
                     ? 'border-[#C8102E]/60 hover:border-[#C8102E] dark:border-red-600/50 dark:hover:border-red-500'
                     : 'border-[#E5DAC7] hover:border-[#C8102E] dark:border-zinc-800 dark:hover:border-amber-400/80'
                 }`}
               >
                 <div className="space-y-3">
-                  <div className="h-28">
-                    <BrandItemGraphic
-                      category={item.category}
-                      specLabel={item.specLabel}
-                      itemName={item.name}
-                    />
-                  </div>
+                  <BrandItemGraphic
+                    category={item.category}
+                    specLabel={item.specLabel}
+                    itemName={item.name}
+                    image={item.image}
+                    variant="top"
+                  />
                   <div>
                     <h3 className="font-brand text-2xl uppercase tracking-wide text-zinc-950 dark:text-white">
                       {item.name}

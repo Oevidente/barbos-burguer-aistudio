@@ -24,6 +24,7 @@ export interface MenuItem {
   isHighlight?: boolean;
   note?: string;
   ingredients?: string[];
+  image?: string;
 }
 
 export interface CartItemOption {

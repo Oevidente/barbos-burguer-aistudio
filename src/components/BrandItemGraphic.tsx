@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Category } from '../types';
 
 interface BrandItemGraphicProps {
   category: Category;
   specLabel: string;
   itemName: string;
+  image?: string;
   compact?: boolean;
+  variant?: 'row' | 'top';
 }
 
 const CATEGORY_LABEL: Record<Category, string> = {
@@ -19,8 +21,16 @@ export const BrandItemGraphic: React.FC<BrandItemGraphicProps> = ({
   category,
   specLabel,
   itemName,
+  image,
   compact = false,
+  variant = 'row',
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [image]);
+
   const isNobre = category === 'nobres';
   const isDuplo = category === 'duplos';
 
@@ -42,10 +52,32 @@ export const BrandItemGraphic: React.FC<BrandItemGraphicProps> = ({
     ? 'bg-[#C8102E] dark:bg-orange-500'
     : 'bg-[#C8102E] dark:bg-amber-400';
 
+  const containerSizeClass = compact
+    ? 'w-20 aspect-[4/3] shrink-0'
+    : variant === 'top'
+    ? 'w-full aspect-[4/3]'
+    : 'w-full aspect-[4/3] sm:w-44 sm:h-[132px] sm:aspect-auto shrink-0';
+
+  if (image && !imgFailed) {
+    return (
+      <div
+        className={`${containerSizeClass} rounded-[10px] overflow-hidden border border-[#E5DAC7] dark:border-zinc-800 bg-zinc-950`}
+      >
+        <img
+          src={image}
+          alt={itemName}
+          className="w-full h-full object-cover object-[50%_58%] block transition-transform duration-300 group-hover:scale-[1.03]"
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+        />
+      </div>
+    );
+  }
+
   if (compact) {
     return (
       <div
-        className={`w-16 h-16 shrink-0 rounded-[10px] bg-[#FAF5EB] dark:bg-zinc-950 border border-dotted ${dottedBorderClass} flex flex-col items-center justify-center p-1.5 text-center select-none`}
+        className={`${containerSizeClass} rounded-[10px] bg-[#FAF5EB] dark:bg-zinc-950 border border-dotted ${dottedBorderClass} flex flex-col items-center justify-center p-1.5 text-center select-none`}
         aria-hidden="true"
       >
         <span className={`font-brand text-[10px] uppercase tracking-wider ${kickerClass} leading-none`}>
@@ -60,7 +92,7 @@ export const BrandItemGraphic: React.FC<BrandItemGraphicProps> = ({
 
   return (
     <div
-      className="relative w-full sm:w-36 h-28 sm:h-full min-h-[112px] shrink-0 rounded-[10px] bg-[#F3ECE0] dark:bg-zinc-950 p-2 flex flex-col justify-between overflow-hidden border border-[#E5DAC7] dark:border-zinc-800 select-none"
+      className={`relative ${containerSizeClass} rounded-[10px] bg-[#F3ECE0] dark:bg-zinc-950 p-2 flex flex-col justify-between overflow-hidden border border-[#E5DAC7] dark:border-zinc-800 select-none`}
       aria-hidden="true"
     >
       <div

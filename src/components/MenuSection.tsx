@@ -214,6 +214,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         category={item.category}
                         specLabel={item.specLabel}
                         itemName={item.name}
+                        image={item.image}
+                        variant="row"
                       />
 
                       <div className="flex-1 flex flex-col justify-between gap-4 min-w-0">

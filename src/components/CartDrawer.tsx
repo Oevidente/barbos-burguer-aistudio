@@ -226,6 +226,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           category={item.menuItem.category}
                           specLabel={item.menuItem.specLabel || item.menuItem.category.toUpperCase()}
                           itemName={item.menuItem.name}
+                          image={item.menuItem.image}
                           compact
                         />
 

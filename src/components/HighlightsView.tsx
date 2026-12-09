@@ -56,20 +56,20 @@ export const HighlightsView: React.FC<HighlightsViewProps> = ({
             return (
               <article
                 key={item.id}
-                className={`rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-5 flex flex-col justify-between gap-5 ${
+                className={`group rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-5 flex flex-col justify-between gap-5 ${
                   isNobre
                     ? 'border-[#C8102E]/65 dark:border-red-600/60'
                     : 'border-[#E5DAC7] dark:border-zinc-800'
                 }`}
               >
                 <div className="space-y-3">
-                  <div className="h-32">
-                    <BrandItemGraphic
-                      category={item.category}
-                      specLabel={item.specLabel}
-                      itemName={item.name}
-                    />
-                  </div>
+                  <BrandItemGraphic
+                    category={item.category}
+                    specLabel={item.specLabel}
+                    itemName={item.name}
+                    image={item.image}
+                    variant="top"
+                  />
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 uppercase font-semibold">
                       <span
@@ -124,35 +124,44 @@ export const HighlightsView: React.FC<HighlightsViewProps> = ({
             return (
               <div
                 key={item.id}
-                className={`rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-4 flex items-center justify-between gap-4 ${
+                className={`group rounded-[16px] bg-[#FFFDF9] dark:bg-zinc-900 border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isNobre
                     ? 'border-[#C8102E]/65 dark:border-red-600/50'
                     : 'border-[#E5DAC7] dark:border-zinc-800'
                 }`}
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
-                    <span
-                      className={`font-bold uppercase ${
-                        isNobre
-                          ? 'bg-zinc-950 text-white dark:bg-red-600 px-2 py-0.5 rounded-[4px]'
-                          : 'text-[#B91C1C] dark:text-amber-400'
-                      }`}
-                    >
-                      {item.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{item.specLabel}</span>
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <BrandItemGraphic
+                    category={item.category}
+                    specLabel={item.specLabel}
+                    itemName={item.name}
+                    image={item.image}
+                    compact
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                      <span
+                        className={`font-bold uppercase ${
+                          isNobre
+                            ? 'bg-zinc-950 text-white dark:bg-red-600 px-2 py-0.5 rounded-[4px]'
+                            : 'text-[#B91C1C] dark:text-amber-400'
+                        }`}
+                      >
+                        {item.category}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{item.specLabel}</span>
+                    </div>
+                    <h3 className="font-brand text-xl uppercase text-zinc-950 dark:text-white">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="font-brand text-xl uppercase text-zinc-950 dark:text-white">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                    {item.description}
-                  </p>
                 </div>
 
-                <div className="flex flex-col items-end gap-2 shrink-0">
+                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E5DAC7] dark:border-zinc-800 shrink-0">
                   <span className="font-numeric font-extrabold text-xl sm:text-2xl text-[#B91C1C] dark:text-amber-400 whitespace-nowrap">
                     R$ {item.price.toFixed(2).replace('.', ',')}
                   </span>
