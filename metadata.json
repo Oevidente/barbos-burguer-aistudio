@@ -1,0 +1,6 @@
+{
+  "name": "Barbos Burguer",
+  "description": "Hamburgueria Artesanal - Cardápio digital, localização, informações e sistema intuitivo de pedidos via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

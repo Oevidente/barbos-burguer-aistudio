@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Sugo Pro Display';
+  src: url('/fonts/SugoProDisplay-Bold.ttf') format('truetype'),
+       local('Sugo Pro Display Bold'),
+       local('Sugo Pro Display'),
+       local('SugoProDisplay-Bold');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A, U+00C0-00FF;
+}
+
+@font-face {
+  font-family: 'Sugo Pro Display';
+  src: url('/fonts/SugoProDisplay-Regular.ttf') format('truetype'),
+       local('Sugo Pro Display Regular'),
+       local('Sugo Pro Display'),
+       local('SugoProDisplay-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A, U+00C0-00FF;
+}
+
+@font-face {
+  font-family: 'Sugo Pro Display Bold';
+  src: url('/fonts/SugoProDisplay-Bold.ttf') format('truetype'),
+       local('Sugo Pro Display Bold'),
+       local('Sugo Pro Display'),
+       local('SugoProDisplay-Bold');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A, U+00C0-00FF;
+}
+
+:root {
+  --bb-bg: #faf5eb;
+  --bb-surface: #fffdf9;
+  --bb-surface-alt: #f3ece0;
+  --bb-border: #e5dac7;
+  --bb-text: #18181b;
+  --bb-text-muted: #52525b;
+  --bb-brand: #c8102e;
+  --bb-brand-hover: #a60d26;
+  --bb-accent-text: #b91c1c;
+  --bb-scroll-track: #f3ece0;
+  --bb-scroll-thumb: #c8102e;
+  --bb-scroll-thumb-hover: #a60d26;
+}
+
+.dark {
+  --bb-bg: #09090b;
+  --bb-surface: #18181b;
+  --bb-surface-alt: #09090b;
+  --bb-border: #27272a;
+  --bb-text: #ffffff;
+  --bb-text-muted: #a1a1aa;
+  --bb-brand: #fbbf24;
+  --bb-brand-hover: #fcd34d;
+  --bb-accent-text: #fbbf24;
+  --bb-scroll-track: #09090b;
+  --bb-scroll-thumb: #d97706;
+  --bb-scroll-thumb-hover: #f59e0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bb-bg);
+    color: var(--bb-text);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bb-bg);
+    color: var(--bb-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Sugo Pro Display Bold', 'Sugo Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-brand {
+    font-family: 'Sugo Pro Display Bold', 'Sugo Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .font-brand-regular {
+    font-family: 'Sugo Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+  }
+  .font-condensed {
+    font-family: 'Sugo Pro Display Bold', 'Sugo Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .font-sugo {
+    font-family: 'Sugo Pro Display Bold', 'Sugo Pro Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .font-numeric {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar aligned to active theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bb-scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bb-scroll-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bb-scroll-thumb-hover);
+}
